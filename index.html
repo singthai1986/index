@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Productize Design — Landing Pages That 2–3x Your Clients' ROAS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── Reset & Base ─── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg:           #07080F;
+      --bg2:          #0D1121;
+      --bg3:          #131828;
+      --border:       rgba(255,255,255,0.07);
+      --border-hi:    rgba(255,255,255,0.14);
+      --teal:         #00D4AA;
+      --teal-dim:     rgba(0,212,170,0.12);
+      --teal-glow:    rgba(0,212,170,0.06);
+      --gold:         #F5C518;
+      --gold-dim:     rgba(245,197,24,0.12);
+      --red:          #FF5757;
+      --text:         #EFF1FB;
+      --text-muted:   #7A82A0;
+      --text-dim:     #3E4560;
+      --radius:       14px;
+      --radius-lg:    22px;
+      --ff-head:      'Syne', sans-serif;
+      --ff-body:      'IBM Plex Sans', sans-serif;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--ff-body);
+      font-size: 17px;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+    ::selection { background: var(--teal); color: var(--bg); }
+
+    /* ─── Scrollbar ─── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg2); }
+    ::-webkit-scrollbar-thumb { background: var(--text-dim); border-radius: 3px; }
+
+    /* ─── Noise texture overlay ─── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.5;
+    }
+
+    /* ─── Grid dot background ─── */
+    .dot-bg {
+      background-image: radial-gradient(circle, var(--text-dim) 1px, transparent 1px);
+      background-size: 28px 28px;
+      background-position: center center;
+    }
+
+    /* ─── Layout helpers ─── */
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    .section { padding: 100px 0; }
+    .section-sm { padding: 72px 0; }
+
+    /* ─── Typography ─── */
+    h1, h2, h3, h4 { font-family: var(--ff-head); line-height: 1.15; letter-spacing: -0.02em; }
+    h1 { font-size: clamp(2.6rem, 5.5vw, 4.2rem); font-weight: 800; }
+    h2 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; }
+    h3 { font-size: 1.4rem; font-weight: 700; }
+    p { color: var(--text-muted); }
+    a { text-decoration: none; color: inherit; }
+
+    .tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--ff-body); font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--teal); background: var(--teal-dim);
+      border: 1px solid rgba(0,212,170,0.2);
+      padding: 5px 14px; border-radius: 100px;
+    }
+    .tag.gold { color: var(--gold); background: var(--gold-dim); border-color: rgba(245,197,24,0.2); }
+
+    /* ─── Buttons ─── */
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--ff-head); font-size: 0.95rem; font-weight: 700;
+      padding: 14px 28px; border-radius: 100px; cursor: pointer;
+      border: none; transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+      white-space: nowrap; letter-spacing: -0.01em;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:active { transform: translateY(0); }
+    .btn-primary {
+      background: var(--gold);
+      color: #07080F;
+      box-shadow: 0 0 0 0 rgba(245,197,24,0.4);
+    }
+    .btn-primary:hover {
+      background: #ffd24a;
+      box-shadow: 0 0 32px rgba(245,197,24,0.35);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid var(--border-hi);
+    }
+    .btn-ghost:hover { border-color: var(--teal); color: var(--teal); }
+    .btn-teal {
+      background: var(--teal);
+      color: var(--bg);
+      font-weight: 800;
+    }
+    .btn-teal:hover { background: #1de8b8; box-shadow: 0 0 28px rgba(0,212,170,0.3); }
+    .btn-lg { padding: 17px 36px; font-size: 1.05rem; }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(7,8,15,0.8);
+      backdrop-filter: blur(16px) saturate(1.5);
+      border-bottom: 1px solid var(--border);
+      transition: all 0.3s ease;
+    }
+    nav.scrolled { background: rgba(7,8,15,0.95); }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px; max-width: 1080px; margin: 0 auto; padding: 0 24px;
+    }
+    .nav-logo {
+      font-family: var(--ff-head); font-weight: 800; font-size: 1.05rem;
+      letter-spacing: -0.02em; color: var(--text);
+    }
+    .nav-logo span { color: var(--teal); }
+    .nav-links {
+      display: flex; align-items: center; gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.875rem; font-weight: 500; color: var(--text-muted);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta { display: flex; align-items: center; gap: 12px; }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      padding: 160px 0 100px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-glow {
+      position: absolute;
+      top: -100px; left: 50%; transform: translateX(-50%);
+      width: 800px; height: 600px;
+      background: radial-gradient(ellipse at center, rgba(0,212,170,0.08) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .hero-glow-2 {
+      position: absolute;
+      bottom: -50px; right: -100px;
+      width: 500px; height: 500px;
+      background: radial-gradient(ellipse at center, rgba(245,197,24,0.06) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .hero .tag { margin-bottom: 28px; }
+    .hero h1 {
+      max-width: 820px; margin: 0 auto 24px;
+    }
+    .hero h1 em { font-style: normal; color: var(--teal); }
+    .hero-sub {
+      font-size: 1.15rem; max-width: 580px; margin: 0 auto 40px;
+      color: var(--text-muted); line-height: 1.7;
+    }
+    .hero-actions {
+      display: flex; align-items: center; justify-content: center; gap: 16px;
+      flex-wrap: wrap; margin-bottom: 40px;
+    }
+    .trust-line {
+      font-size: 0.8rem; color: var(--text-dim);
+      letter-spacing: 0.06em; text-transform: uppercase;
+    }
+    .trust-line span { color: var(--text-muted); }
+    .hero-card-row {
+      display: flex; justify-content: center; gap: 16px;
+      margin-top: 64px; flex-wrap: wrap;
+    }
+    .hero-stat {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 32px;
+      text-align: center;
+    }
+    .hero-stat .stat-num {
+      font-family: var(--ff-head); font-size: 1.8rem; font-weight: 800;
+      color: var(--teal); line-height: 1;
+    }
+    .hero-stat .stat-label {
+      font-size: 0.78rem; color: var(--text-muted); margin-top: 6px;
+      text-transform: uppercase; letter-spacing: 0.08em;
+    }
+
+    /* ─── MARQUEE ─── */
+    .marquee-section {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--bg2);
+      padding: 16px 0;
+      overflow: hidden;
+    }
+    .marquee-track {
+      display: flex; gap: 64px;
+      animation: marquee 28s linear infinite;
+      width: max-content;
+    }
+    .marquee-track:hover { animation-play-state: paused; }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+    .marquee-item {
+      font-family: var(--ff-head); font-size: 0.78rem; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--text-dim); white-space: nowrap;
+      display: flex; align-items: center; gap: 20px;
+    }
+    .marquee-item::after {
+      content: '✦';
+      color: var(--teal); opacity: 0.5; font-size: 0.5rem;
+    }
+
+    /* ─── ENTRY OFFER ─── */
+    .entry-offer {
+      background: linear-gradient(135deg, var(--bg2) 0%, var(--bg3) 100%);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .offer-inner {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px;
+      align-items: center;
+    }
+    @media (max-width: 768px) { .offer-inner { grid-template-columns: 1fr; gap: 40px; } }
+    .offer-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--gold-dim); border: 1px solid rgba(245,197,24,0.25);
+      border-radius: 100px; padding: 5px 14px;
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--gold);
+      margin-bottom: 20px;
+    }
+    .price-strike {
+      font-size: 1.1rem; color: var(--text-dim);
+      text-decoration: line-through; margin-right: 8px;
+    }
+    .price-current {
+      font-family: var(--ff-head); font-size: 2.8rem; font-weight: 800;
+      color: var(--gold); letter-spacing: -0.03em;
+    }
+    .price-block { margin: 28px 0; }
+    .delivery-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--teal-dim); border: 1px solid rgba(0,212,170,0.2);
+      border-radius: 100px; padding: 6px 14px;
+      font-size: 0.8rem; font-weight: 600; color: var(--teal);
+      margin-top: 16px;
+    }
+    .offer-checklist { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+    .offer-checklist li {
+      display: flex; align-items: flex-start; gap: 12px;
+      color: var(--text-muted); font-size: 0.95rem;
+    }
+    .offer-checklist li::before {
+      content: '→';
+      color: var(--teal); font-weight: 700; flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .refund-note {
+      margin-top: 20px; padding: 14px 18px;
+      background: rgba(255,87,87,0.06); border: 1px solid rgba(255,87,87,0.15);
+      border-radius: var(--radius);
+      font-size: 0.85rem; color: #FF8A8A;
+    }
+    .refund-note strong { color: var(--red); }
+    .offer-visual {
+      background: var(--bg3); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 36px;
+      position: relative; overflow: hidden;
+    }
+    .offer-visual::before {
+      content: '';
+      position: absolute; top: 0; right: 0;
+      width: 200px; height: 200px;
+      background: radial-gradient(circle at top right, rgba(245,197,24,0.1), transparent 60%);
+    }
+    .mini-checklist { list-style: none; display: flex; flex-direction: column; gap: 16px; }
+    .mini-checklist li {
+      display: flex; align-items: center; gap: 12px;
+      font-size: 0.9rem; font-weight: 500; color: var(--text);
+    }
+    .mini-check {
+      width: 22px; height: 22px; border-radius: 50%;
+      background: var(--teal-dim); border: 1px solid rgba(0,212,170,0.3);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; font-size: 0.65rem; color: var(--teal);
+    }
+    .offer-divider {
+      border: none; border-top: 1px solid var(--border);
+      margin: 24px 0;
+    }
+    .timeline-item {
+      display: flex; align-items: flex-start; gap: 16px; margin-bottom: 16px;
+    }
+    .timeline-num {
+      width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0;
+      background: var(--teal-dim); border: 1px solid rgba(0,212,170,0.25);
+      font-family: var(--ff-head); font-size: 0.75rem; font-weight: 700;
+      color: var(--teal); display: flex; align-items: center; justify-content: center;
+    }
+    .timeline-text { font-size: 0.88rem; color: var(--text-muted); line-height: 1.5; }
+    .timeline-text strong { color: var(--text); display: block; margin-bottom: 2px; }
+
+    /* ─── PROBLEM ─── */
+    .problem-section { }
+    .pain-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;
+      margin: 40px 0;
+    }
+    @media (max-width: 600px) { .pain-grid { grid-template-columns: 1fr; } }
+    .pain-card {
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 24px;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+    .pain-card:hover { border-color: var(--border-hi); transform: translateY(-3px); }
+    .pain-card .pain-icon {
+      font-size: 1.4rem; margin-bottom: 12px;
+    }
+    .pain-card h4 { font-size: 0.95rem; color: var(--text); margin-bottom: 6px; }
+    .pain-card p { font-size: 0.85rem; }
+    .problem-close {
+      background: var(--bg2); border: 1px solid var(--teal);
+      border-radius: var(--radius); padding: 24px 28px;
+      color: var(--text); font-weight: 600;
+      display: flex; align-items: center; gap: 14px;
+      font-size: 1rem;
+    }
+    .problem-close .icon { font-size: 1.4rem; }
+
+    /* ─── SOLUTION / HOW IT WORKS ─── */
+    .solution-section { }
+    .steps-row {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+      margin: 56px 0 40px;
+    }
+    @media (max-width: 768px) { .steps-row { grid-template-columns: 1fr; } }
+    .step-card {
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 32px;
+      position: relative; overflow: hidden;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .step-card:hover { border-color: var(--teal); transform: translateY(-4px); }
+    .step-card::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, var(--teal-glow), transparent 60%);
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .step-card:hover::before { opacity: 1; }
+    .step-num {
+      font-family: var(--ff-head); font-size: 3.5rem; font-weight: 800;
+      color: var(--text-dim); line-height: 1; margin-bottom: 20px;
+      display: block;
+    }
+    .step-card h3 { margin-bottom: 10px; font-size: 1.1rem; }
+    .solution-close {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--teal);
+      border-radius: var(--radius); padding: 20px 24px;
+      font-size: 0.9rem; color: var(--text-muted);
+    }
+    .solution-close strong { color: var(--teal); }
+
+    /* ─── THAILAND ─── */
+    .thailand-section {
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .thai-inner {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+    }
+    @media (max-width: 768px) { .thai-inner { grid-template-columns: 1fr; gap: 40px; } }
+    .thai-flag-accent {
+      font-size: 3rem; margin-bottom: 16px; display: block;
+    }
+    .thai-points { list-style: none; display: flex; flex-direction: column; gap: 20px; margin: 32px 0; }
+    .thai-points li {
+      display: flex; align-items: flex-start; gap: 16px;
+      font-size: 0.95rem;
+    }
+    .thai-bullet {
+      width: 34px; height: 34px; border-radius: 8px; flex-shrink: 0;
+      background: var(--teal-dim); border: 1px solid rgba(0,212,170,0.2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem;
+    }
+    .thai-points li div strong { display: block; color: var(--text); font-weight: 600; margin-bottom: 3px; }
+    .thai-points li div span { color: var(--text-muted); font-size: 0.85rem; }
+    .thai-visual {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 40px; position: relative; overflow: hidden;
+    }
+    .thai-visual::after {
+      content: '';
+      position: absolute; bottom: 0; right: 0;
+      width: 200px; height: 200px;
+      background: radial-gradient(circle at bottom right, rgba(0,212,170,0.1), transparent 60%);
+    }
+    .world-badge {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--teal-dim); border: 1px solid rgba(0,212,170,0.25);
+      border-radius: var(--radius); padding: 12px 18px;
+      margin-bottom: 24px; font-size: 0.88rem; color: var(--teal); font-weight: 600;
+    }
+    .thai-close {
+      font-size: 0.85rem; color: var(--text-muted); margin-top: 16px;
+      padding-top: 16px; border-top: 1px solid var(--border);
+    }
+    .thai-close strong { color: var(--text); }
+
+    /* ─── CORE OFFER ─── */
+    .core-offer { }
+    .core-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start;
+      margin-top: 52px;
+    }
+    @media (max-width: 768px) { .core-grid { grid-template-columns: 1fr; gap: 40px; } }
+    .core-features { list-style: none; display: flex; flex-direction: column; gap: 16px; margin: 28px 0; }
+    .core-features li {
+      display: flex; align-items: flex-start; gap: 14px;
+      padding: 16px 18px;
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: 10px; font-size: 0.9rem;
+      transition: border-color 0.2s;
+    }
+    .core-features li:hover { border-color: var(--teal); }
+    .core-features li .feat-icon { font-size: 1rem; flex-shrink: 0; margin-top: 1px; }
+    .core-features li div strong { display: block; color: var(--text); font-weight: 600; font-size: 0.88rem; margin-bottom: 2px; }
+    .core-features li div span { color: var(--text-muted); font-size: 0.82rem; }
+    .core-right {
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 36px; position: relative;
+    }
+    .core-right::before {
+      content: '5'; font-family: var(--ff-head); font-size: 9rem; font-weight: 800;
+      color: rgba(0,212,170,0.04); position: absolute; bottom: -20px; right: 20px;
+      line-height: 1; pointer-events: none;
+    }
+    .delivery-row {
+      display: flex; align-items: center; gap: 14px;
+      padding: 14px 0; border-bottom: 1px solid var(--border);
+      font-size: 0.88rem;
+    }
+    .delivery-row:last-child { border-bottom: none; }
+    .delivery-row .d-icon { font-size: 1rem; }
+    .delivery-row strong { color: var(--text); }
+    .delivery-row span { color: var(--text-muted); margin-left: auto; }
+
+    /* ─── TESTIMONIALS ─── */
+    .testimonials-section { }
+    .testi-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;
+      margin-top: 52px;
+    }
+    @media (max-width: 640px) { .testi-grid { grid-template-columns: 1fr; } }
+    .testi-card {
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 32px;
+      position: relative; transition: border-color 0.3s, transform 0.3s;
+    }
+    .testi-card:hover { border-color: var(--border-hi); transform: translateY(-3px); }
+    .testi-card::before {
+      content: '\201C';
+      font-family: Georgia, serif; font-size: 4rem; line-height: 1;
+      color: var(--teal); opacity: 0.3;
+      position: absolute; top: 16px; left: 24px;
+    }
+    .testi-text {
+      font-size: 1rem; font-style: italic;
+      color: var(--text); line-height: 1.65;
+      margin-bottom: 24px; padding-top: 20px;
+    }
+    .testi-author { display: flex; align-items: center; gap: 14px; }
+    .testi-avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--teal-dim), var(--gold-dim));
+      border: 1px solid var(--border-hi);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--ff-head); font-weight: 700; font-size: 0.85rem; color: var(--teal);
+    }
+    .testi-name { font-weight: 600; font-size: 0.88rem; color: var(--text); }
+    .testi-role { font-size: 0.78rem; color: var(--text-muted); }
+    .testi-stars { color: var(--gold); font-size: 0.8rem; margin-bottom: 6px; }
+
+    /* ─── PRICING ─── */
+    .pricing-section { }
+    .pricing-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px;
+      max-width: 780px; margin: 52px auto 0;
+    }
+    @media (max-width: 640px) { .pricing-grid { grid-template-columns: 1fr; } }
+    .pricing-card {
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 36px;
+      display: flex; flex-direction: column;
+      position: relative; overflow: hidden;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .pricing-card:hover { transform: translateY(-4px); }
+    .pricing-card.featured {
+      border-color: var(--teal);
+      background: linear-gradient(150deg, var(--bg3) 0%, rgba(0,212,170,0.04) 100%);
+    }
+    .pricing-card.featured:hover { box-shadow: 0 0 40px rgba(0,212,170,0.12); }
+    .pricing-badge {
+      position: absolute; top: -1px; right: 24px;
+      background: var(--teal); color: var(--bg);
+      font-family: var(--ff-head); font-size: 0.7rem; font-weight: 800;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 5px 14px; border-radius: 0 0 10px 10px;
+    }
+    .pricing-tier { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px; }
+    .pricing-name { font-family: var(--ff-head); font-size: 1.4rem; font-weight: 800; color: var(--text); margin-bottom: 16px; }
+    .pricing-price {
+      display: flex; align-items: baseline; gap: 8px; margin-bottom: 24px;
+    }
+    .pricing-amount { font-family: var(--ff-head); font-size: 2.8rem; font-weight: 800; line-height: 1; }
+    .pricing-amount.gold { color: var(--gold); }
+    .pricing-amount.teal { color: var(--teal); }
+    .pricing-period { font-size: 0.85rem; color: var(--text-muted); }
+    .pricing-orig { font-size: 0.9rem; color: var(--text-dim); text-decoration: line-through; margin-left: 4px; }
+    .pricing-divider { border: none; border-top: 1px solid var(--border); margin: 24px 0; }
+    .pricing-features { list-style: none; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+    .pricing-features li {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 0.88rem; color: var(--text-muted);
+    }
+    .pricing-features li::before { content: '✓'; color: var(--teal); font-weight: 700; }
+    .pricing-cta { margin-top: 28px; }
+    .pricing-cta .btn { width: 100%; justify-content: center; }
+
+    /* ─── FAQ ─── */
+    .faq-section { }
+    .faq-list { max-width: 720px; margin: 52px auto 0; }
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+    }
+    .faq-item:first-child { border-top: 1px solid var(--border); }
+    .faq-question {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 22px 0; cursor: pointer;
+      font-family: var(--ff-head); font-size: 1rem; font-weight: 600; color: var(--text);
+      transition: color 0.2s; user-select: none;
+    }
+    .faq-question:hover { color: var(--teal); }
+    .faq-icon {
+      width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0;
+      background: var(--bg2); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.75rem; color: var(--text-muted); transition: all 0.3s;
+    }
+    .faq-item.open .faq-icon { background: var(--teal-dim); border-color: rgba(0,212,170,0.3); color: var(--teal); transform: rotate(45deg); }
+    .faq-answer {
+      max-height: 0; overflow: hidden;
+      transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), padding 0.3s;
+    }
+    .faq-item.open .faq-answer { max-height: 600px; padding-bottom: 22px; }
+    .faq-answer p { font-size: 0.92rem; line-height: 1.75; }
+    .faq-answer ul { list-style: none; margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .faq-answer ul li {
+      font-size: 0.88rem; color: var(--text-muted);
+      display: flex; align-items: flex-start; gap: 10px;
+    }
+    .faq-answer ul li::before { content: '·'; color: var(--teal); font-size: 1.2rem; line-height: 1; flex-shrink: 0; }
+
+    /* ─── FINAL CTA ─── */
+    .final-cta {
+      background: linear-gradient(135deg, var(--bg2) 0%, var(--bg3) 60%);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .final-cta-inner {
+      text-align: center; padding: 100px 0;
+      position: relative;
+    }
+    .final-cta-inner::before {
+      content: '';
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 600px; height: 400px;
+      background: radial-gradient(ellipse at center, rgba(245,197,24,0.07) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .final-cta h2 { margin-bottom: 16px; }
+    .final-cta .sub { font-size: 1rem; color: var(--text-muted); margin-bottom: 36px; }
+    .final-reassurance {
+      margin-top: 20px; font-size: 0.8rem; color: var(--text-dim);
+      letter-spacing: 0.04em;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      padding: 40px 0;
+      border-top: 1px solid var(--border);
+    }
+    .footer-inner {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+    }
+    .footer-logo {
+      font-family: var(--ff-head); font-weight: 800; font-size: 1rem; color: var(--text-muted);
+    }
+    .footer-logo span { color: var(--teal); }
+    .footer-note { font-size: 0.8rem; color: var(--text-dim); }
+    .footer-links { display: flex; gap: 24px; }
+    .footer-links a { font-size: 0.8rem; color: var(--text-dim); transition: color 0.2s; }
+    .footer-links a:hover { color: var(--text-muted); }
+
+    /* ─── Scroll Reveal ─── */
+    .reveal {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                  transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ─── Section header ─── */
+    .section-header { text-align: center; margin-bottom: 0; }
+    .section-header .tag { margin-bottom: 20px; }
+    .section-header h2 { margin-bottom: 16px; }
+    .section-header p { max-width: 560px; margin: 0 auto; font-size: 1.05rem; }
+
+    /* ─── Utilities ─── */
+    .text-center { text-align: center; }
+    .mt-8 { margin-top: 8px; }
+    .mt-16 { margin-top: 16px; }
+    .mt-24 { margin-top: 24px; }
+    .mt-40 { margin-top: 40px; }
+
+    /* ─── Highlight text ─── */
+    .hl-teal { color: var(--teal); }
+    .hl-gold { color: var(--gold); }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     NAV
+══════════════════════════════════════ -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">Productize<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="#audit">Audit</a></li>
+      <li><a href="#how-it-works">How It Works</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="#audit" class="btn btn-primary">Get $49 Audit →</a>
+    </div>
+  </div>
+</nav>
+
+
+<!-- ══════════════════════════════════════
+     HERO
+══════════════════════════════════════ -->
+<section class="hero dot-bg" id="top">
+  <div class="hero-glow"></div>
+  <div class="hero-glow-2"></div>
+  <div class="container">
+    <div class="tag reveal">🇹🇭 Elite Thai Design Team</div>
+    <h1 class="reveal reveal-delay-1">
+      Landing Pages That <em>2–3x</em> Your Clients' ROAS—Delivered in 5 Days
+    </h1>
+    <p class="hero-sub reveal reveal-delay-2">
+      Crafted by elite Thai designers trusted by global brands—so you can scale clients without hiring.
+    </p>
+    <div class="hero-actions reveal reveal-delay-3">
+      <a href="#audit" class="btn btn-primary btn-lg">👉 Get Your $49 Audit</a>
+      <a href="#how-it-works" class="btn btn-ghost btn-lg">Book a Demo</a>
+    </div>
+    <p class="trust-line reveal reveal-delay-4">
+      <span>✦ Trusted by agencies running high-performing paid ads ✦</span>
+    </p>
+    <div class="hero-card-row reveal reveal-delay-4">
+      <div class="hero-stat">
+        <div class="stat-num">2–3x</div>
+        <div class="stat-label">Average ROAS Lift</div>
+      </div>
+      <div class="hero-stat">
+        <div class="stat-num">5 Days</div>
+        <div class="stat-label">Full Page Delivery</div>
+      </div>
+      <div class="hero-stat">
+        <div class="stat-num">48h</div>
+        <div class="stat-label">Audit Turnaround</div>
+      </div>
+      <div class="hero-stat">
+        <div class="stat-num">$49</div>
+        <div class="stat-label">Entry Offer Price</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     MARQUEE
+══════════════════════════════════════ -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <span class="marquee-item">Conversion Rate Optimization</span>
+    <span class="marquee-item">Paid Ads Performance</span>
+    <span class="marquee-item">Landing Page Design</span>
+    <span class="marquee-item">Ad-to-Page Alignment</span>
+    <span class="marquee-item">Funnel Analysis</span>
+    <span class="marquee-item">ROAS Improvement</span>
+    <span class="marquee-item">5-Day Delivery</span>
+    <span class="marquee-item">Thai Design Excellence</span>
+    <span class="marquee-item">Conversion Rate Optimization</span>
+    <span class="marquee-item">Paid Ads Performance</span>
+    <span class="marquee-item">Landing Page Design</span>
+    <span class="marquee-item">Ad-to-Page Alignment</span>
+    <span class="marquee-item">Funnel Analysis</span>
+    <span class="marquee-item">ROAS Improvement</span>
+    <span class="marquee-item">5-Day Delivery</span>
+    <span class="marquee-item">Thai Design Excellence</span>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     ENTRY OFFER — $49 AUDIT
+══════════════════════════════════════ -->
+<section class="entry-offer section" id="audit">
+  <div class="container">
+    <div class="offer-inner">
+      <div>
+        <div class="offer-badge reveal">⚡ Entry Offer</div>
+        <h2 class="reveal reveal-delay-1">Fix Your Funnel Before You Waste Another $1 on Ads</h2>
+        <p class="mt-16 reveal reveal-delay-2">
+          We analyze your ads and landing page to uncover exactly what's killing your conversions—and how to fix it.
+        </p>
+        <div class="price-block reveal reveal-delay-2">
+          <span class="price-strike">$299</span>
+          <span class="price-current">$49</span>
+          <div class="delivery-badge">⏱ Delivered within 48 hours</div>
+        </div>
+        <a href="#pricing" class="btn btn-primary btn-lg reveal reveal-delay-3">👉 Get My Audit for $49</a>
+        <div class="refund-note reveal reveal-delay-3">
+          <strong>Zero risk.</strong> If you don't get at least 3 actionable insights, we'll refund you—no questions asked.
+        </div>
+      </div>
+      <div class="offer-visual reveal reveal-delay-2">
+        <h3 style="margin-bottom:24px; font-size:1rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-muted);">What You Get</h3>
+        <ul class="mini-checklist">
+          <li><div class="mini-check">✓</div> Full Ad → Landing Page alignment review</li>
+          <li><div class="mini-check">✓</div> Identify conversion blockers</li>
+          <li><div class="mini-check">✓</div> Messaging &amp; structure improvements</li>
+          <li><div class="mini-check">✓</div> Wireframe-level recommendations</li>
+          <li><div class="mini-check">✓</div> Clear, actionable optimization plan</li>
+        </ul>
+        <hr class="offer-divider" />
+        <h3 style="margin-bottom:16px; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-muted);">How it works</h3>
+        <div class="timeline-item">
+          <div class="timeline-num">1</div>
+          <div class="timeline-text"><strong>You submit your funnel</strong>Share your current ad + landing page URL.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-num">2</div>
+          <div class="timeline-text"><strong>We analyze everything</strong>Our team reviews messaging, structure, and UX.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-num">3</div>
+          <div class="timeline-text"><strong>You get your audit report</strong>Delivered in 48 hours, ready to implement.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     PROBLEM
+══════════════════════════════════════ -->
+<section class="problem-section section">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="tag">The Problem</div>
+      <h2 class="mt-16">Your Ads Are Only Half the Equation</h2>
+      <p class="mt-16">
+        You can drive all the traffic in the world—but if your landing page doesn't convert, you're burning budget.
+      </p>
+    </div>
+    <div class="pain-grid mt-40">
+      <div class="pain-card reveal">
+        <div class="pain-icon">💸</div>
+        <h4>High CPC, Low Conversions</h4>
+        <p>Paying premium for clicks that never convert. Your CPC looks fine but ROI keeps declining.</p>
+      </div>
+      <div class="pain-card reveal reveal-delay-1">
+        <div class="pain-icon">📉</div>
+        <h4>Traffic Drops After the Click</h4>
+        <p>Users arrive and immediately bounce. The page loses them before they even read the offer.</p>
+      </div>
+      <div class="pain-card reveal reveal-delay-2">
+        <div class="pain-icon">🧩</div>
+        <h4>No Clear Structure or Messaging</h4>
+        <p>Visitors don't understand the offer fast enough. Confusing pages kill conversions silently.</p>
+      </div>
+      <div class="pain-card reveal reveal-delay-3">
+        <div class="pain-icon">🎲</div>
+        <h4>Guessing Instead of Knowing</h4>
+        <p>You're A/B testing without a conversion thesis. No clear direction means slow, expensive learning.</p>
+      </div>
+    </div>
+    <div class="problem-close reveal mt-24">
+      <div class="icon">👉</div>
+      <span>Most agencies don't have a traffic problem—they have a <strong style="color:var(--teal);">conversion problem</strong>.</span>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     HOW IT WORKS
+══════════════════════════════════════ -->
+<section class="solution-section section" id="how-it-works" style="background:var(--bg2); border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="tag">How It Works</div>
+      <h2 class="mt-16">A Faster Way to Improve Conversion Performance</h2>
+      <p class="mt-16">Three straightforward steps—from funnel audit to conversion-ready page.</p>
+    </div>
+    <div class="steps-row">
+      <div class="step-card reveal">
+        <span class="step-num">01</span>
+        <h3>Submit your funnel</h3>
+        <p>Share your ads and landing page. Takes less than 5 minutes.</p>
+      </div>
+      <div class="step-card reveal reveal-delay-1">
+        <span class="step-num">02</span>
+        <h3>We analyze &amp; redesign</h3>
+        <p>We identify what's not working and why—with data-backed reasoning.</p>
+      </div>
+      <div class="step-card reveal reveal-delay-2">
+        <span class="step-num">03</span>
+        <h3>Get actionable improvements</h3>
+        <p>Clear steps to increase conversions immediately—implement yourself or hand it to us.</p>
+      </div>
+    </div>
+    <div class="solution-close reveal">
+      👉 <strong>Want us to implement it?</strong> We can build your landing page in 5 days.
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     THAILAND ADVANTAGE
+══════════════════════════════════════ -->
+<section class="thailand-section section">
+  <div class="container">
+    <div class="thai-inner">
+      <div>
+        <span class="thai-flag-accent reveal">🇹🇭</span>
+        <div class="tag reveal">Our Edge</div>
+        <h2 class="mt-16 reveal reveal-delay-1">Crafted in Thailand.<br/>Trusted Worldwide.</h2>
+        <p class="mt-16 reveal reveal-delay-1">
+          Thailand is a global hub for high-quality creative production. Thai talent is trusted by international companies to deliver world-class work.
+        </p>
+        <ul class="thai-points">
+          <li class="reveal reveal-delay-2">
+            <div class="thai-bullet">🎨</div>
+            <div>
+              <strong>World-class creative talent</strong>
+              <span>Deep expertise in visual storytelling and conversion UX</span>
+            </div>
+          </li>
+          <li class="reveal reveal-delay-3">
+            <div class="thai-bullet">🌐</div>
+            <div>
+              <strong>Proven track record globally</strong>
+              <span>Trusted by international organizations and performance marketers</span>
+            </div>
+          </li>
+          <li class="reveal reveal-delay-4">
+            <div class="thai-bullet">⚡</div>
+            <div>
+              <strong>Efficient, precise execution</strong>
+              <span>Premium-quality output with faster turnaround than in-house teams</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="thai-visual reveal reveal-delay-2">
+        <div class="world-badge">🌏 Premium Quality, Without the Overhead</div>
+        <p style="font-size:0.92rem; color:var(--text-muted); line-height:1.75; margin-bottom:20px;">
+          You get world-class landing pages at a fraction of the cost and complexity of hiring an in-house designer or CRO specialist.
+        </p>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:var(--bg);border:1px solid var(--border);border-radius:10px;font-size:0.85rem;">
+            <span style="color:var(--text-muted);">In-house designer</span>
+            <span style="color:var(--red);font-weight:600;">$4,000+/mo</span>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:var(--bg);border:1px solid var(--border);border-radius:10px;font-size:0.85rem;">
+            <span style="color:var(--text-muted);">Freelance CRO consultant</span>
+            <span style="color:var(--red);font-weight:600;">$150+/hr</span>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:var(--teal-dim);border:1px solid rgba(0,212,170,0.25);border-radius:10px;font-size:0.85rem;">
+            <span style="color:var(--text);font-weight:600;">Productize Audit</span>
+            <span style="color:var(--teal);font-weight:800;">$49 flat</span>
+          </div>
+        </div>
+        <p class="thai-close">
+          <strong>Same conversion intelligence.</strong> A fraction of the cost.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     CORE OFFER — FULL PAGE
+══════════════════════════════════════ -->
+<section class="core-offer section">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="tag">Core Offer</div>
+      <h2 class="mt-16">Need It Built? We Deliver High-Converting Pages in 5 Days</h2>
+      <p class="mt-16">Most clients start with the audit—then upgrade once they see the opportunity.</p>
+    </div>
+    <div class="core-grid">
+      <div>
+        <ul class="core-features">
+          <li class="reveal">
+            <div class="feat-icon">🎯</div>
+            <div>
+              <strong>Conversion-focused design</strong>
+              <span>Every element is built around one goal: getting the click or the form fill.</span>
+            </div>
+          </li>
+          <li class="reveal reveal-delay-1">
+            <div class="feat-icon">📱</div>
+            <div>
+              <strong>Mobile-optimized layouts</strong>
+              <span>60%+ of your traffic is mobile. We design for it first.</span>
+            </div>
+          </li>
+          <li class="reveal reveal-delay-2">
+            <div class="feat-icon">📊</div>
+            <div>
+              <strong>Built for paid ads performance</strong>
+              <span>Ad-to-page message match that reduces bounce and improves Quality Score.</span>
+            </div>
+          </li>
+          <li class="reveal reveal-delay-3">
+            <div class="feat-icon">✏️</div>
+            <div>
+              <strong>Revisions included</strong>
+              <span>We iterate until the page meets your performance expectations.</span>
+            </div>
+          </li>
+        </ul>
+        <a href="#pricing" class="btn btn-teal btn-lg mt-24 reveal reveal-delay-3">👉 Get Your Landing Page</a>
+      </div>
+      <div class="core-right reveal reveal-delay-2">
+        <h3 style="margin-bottom:24px; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-muted);">What's included</h3>
+        <div class="delivery-row">
+          <div class="d-icon">🎨</div>
+          <strong>Figma design file</strong>
+          <span>Full ownership</span>
+        </div>
+        <div class="delivery-row">
+          <div class="d-icon">💻</div>
+          <strong>Platform build</strong>
+          <span>Webflow / GHL / Custom</span>
+        </div>
+        <div class="delivery-row">
+          <div class="d-icon">📱</div>
+          <strong>Mobile optimization</strong>
+          <span>All breakpoints</span>
+        </div>
+        <div class="delivery-row">
+          <div class="d-icon">✍️</div>
+          <strong>Conversion copywriting</strong>
+          <span>Headlines + structure</span>
+        </div>
+        <div class="delivery-row">
+          <div class="d-icon">⏱</div>
+          <strong>5-day turnaround</strong>
+          <span>Fast, reliable</span>
+        </div>
+        <div class="delivery-row">
+          <div class="d-icon">🔁</div>
+          <strong>Revisions</strong>
+          <span>Until you're satisfied</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     SOCIAL PROOF
+══════════════════════════════════════ -->
+<section class="testimonials-section section" style="background:var(--bg2); border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="tag">Social Proof</div>
+      <h2 class="mt-16">Trusted by Agencies Focused on Performance</h2>
+      <p class="mt-16">We don't just make pretty pages—we make pages that convert.</p>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal reveal-delay-1">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"After implementing their recommendations, we increased ROAS by 40% in 30 days. The audit alone paid for itself 10x over."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">JM</div>
+          <div>
+            <div class="testi-name">James M.</div>
+            <div class="testi-role">Performance Marketing Director</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal reveal-delay-2">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"It's like having an in-house CRO team—without the overhead. We went from guessing to knowing in 48 hours."</p>
+        <div class="testi-author">
+          <div class="testi-avatar">SR</div>
+          <div>
+            <div class="testi-name">Sarah R.</div>
+            <div class="testi-role">Agency Founder, Paid Social</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     PRICING
+══════════════════════════════════════ -->
+<section class="pricing-section section" id="pricing">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="tag">Pricing</div>
+      <h2 class="mt-16">Simple, Transparent Pricing</h2>
+      <p class="mt-16">Start with the audit. Upgrade when you're ready to build.</p>
+    </div>
+    <div class="pricing-grid">
+
+      <!-- Starter -->
+      <div class="pricing-card reveal reveal-delay-1">
+        <div class="pricing-tier">Starter</div>
+        <div class="pricing-name">Audit</div>
+        <div class="pricing-price">
+          <span class="pricing-amount gold">$49</span>
+          <span class="pricing-orig">$299</span>
+        </div>
+        <hr class="pricing-divider" />
+        <ul class="pricing-features">
+          <li>Funnel alignment analysis</li>
+          <li>Conversion blockers identified</li>
+          <li>Messaging &amp; structure review</li>
+          <li>Wireframe-level recommendations</li>
+          <li>Delivered in 48 hours</li>
+          <li>3-insight guarantee or full refund</li>
+        </ul>
+        <div class="pricing-cta">
+          <a href="#" class="btn btn-primary">👉 Get Audit</a>
+        </div>
+      </div>
+
+      <!-- Growth -->
+      <div class="pricing-card featured reveal reveal-delay-2">
+        <div class="pricing-badge">⭐ Most Popular</div>
+        <div class="pricing-tier">Growth</div>
+        <div class="pricing-name">Full Landing Page</div>
+        <div class="pricing-price">
+          <span class="pricing-amount teal">$499</span>
+          <span class="pricing-period">– $799</span>
+        </div>
+        <hr class="pricing-divider" />
+        <ul class="pricing-features">
+          <li>High-converting page design</li>
+          <li>Built for paid ads performance</li>
+          <li>Mobile-optimized layout</li>
+          <li>Conversion copywriting included</li>
+          <li>Delivered in 5 days</li>
+          <li>Revisions included</li>
+          <li>Webflow / GHL / Custom build</li>
+        </ul>
+        <div class="pricing-cta">
+          <a href="#" class="btn btn-teal">👉 Get Landing Page</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     FAQ
+══════════════════════════════════════ -->
+<section class="faq-section section" id="faq" style="background:var(--bg2); border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="tag">FAQ</div>
+      <h2 class="mt-16">Everything You Need to Know</h2>
+      <p class="mt-16">Common questions from agency owners and performance marketers.</p>
+    </div>
+    <div class="faq-list">
+
+      <div class="faq-item reveal">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          How does the $49 audit work?
+          <div class="faq-icon">+</div>
+        </div>
+        <div class="faq-answer">
+          <p>Once you submit your request, we review your ads and landing page in detail. Within 48 hours, you'll receive:</p>
+          <ul>
+            <li>A breakdown of what's hurting your conversions</li>
+            <li>Clear improvement recommendations</li>
+            <li>Wireframe-level suggestions to fix your page</li>
+          </ul>
+          <p style="margin-top:12px;">You can implement it yourself or have us build it for you.</p>
+        </div>
+      </div>
+
+      <div class="faq-item reveal">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          What happens after the audit?
+          <div class="faq-icon">+</div>
+        </div>
+        <div class="faq-answer">
+          <p>If you want help implementing the improvements, we can design and deliver your full landing page within 5 days. Most clients start with the audit, then upgrade once they see the opportunity.</p>
+        </div>
+      </div>
+
+      <div class="faq-item reveal">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          What kind of results can I expect?
+          <div class="faq-icon">+</div>
+        </div>
+        <div class="faq-answer">
+          <p>Our goal is simple: improve your conversion rate. While results vary, clients typically see:</p>
+          <ul>
+            <li>Better ad-to-page alignment</li>
+            <li>Higher conversion rates</li>
+            <li>Improved ROAS</li>
+          </ul>
+          <p style="margin-top:12px;">The faster you test improvements, the faster you scale.</p>
+        </div>
+      </div>
+
+      <div class="faq-item reveal">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          What platforms do you work with?
+          <div class="faq-icon">+</div>
+        </div>
+        <div class="faq-answer">
+          <p>We design in Figma and can build on:</p>
+          <ul>
+            <li>Webflow</li>
+            <li>GoHighLevel</li>
+            <li>Custom stacks</li>
+          </ul>
+          <p style="margin-top:12px;">Let us know your setup—we'll adapt.</p>
+        </div>
+      </div>
+
+      <div class="faq-item reveal">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          Do you also write copy?
+          <div class="faq-icon">+</div>
+        </div>
+        <div class="faq-answer">
+          <p>Yes—conversion-focused messaging is part of what we do. We improve headlines, structure, and offer clarity. Not just design—performance.</p>
+        </div>
+      </div>
+
+      <div class="faq-item reveal">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          How fast is delivery?
+          <div class="faq-icon">+</div>
+        </div>
+        <div class="faq-answer">
+          <ul>
+            <li>Audit: Delivered within 48 hours</li>
+            <li>Full landing page: Delivered in 5 days</li>
+          </ul>
+          <p style="margin-top:12px;">Speed is a core part of our service.</p>
+        </div>
+      </div>
+
+      <div class="faq-item reveal">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          Who is this for?
+          <div class="faq-icon">+</div>
+        </div>
+        <div class="faq-answer">
+          <p>We work best with:</p>
+          <ul>
+            <li>Paid ads agencies</li>
+            <li>Performance marketers</li>
+            <li>Teams managing active ad spend</li>
+          </ul>
+          <p style="margin-top:12px;">If you're scaling campaigns, this is for you.</p>
+        </div>
+      </div>
+
+      <div class="faq-item reveal">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          Why start with a $49 audit?
+          <div class="faq-icon">+</div>
+        </div>
+        <div class="faq-answer">
+          <p>Because it's the fastest way to identify what's not working, reduce risk before committing, and see how we think and work. Think of it as your conversion blueprint.</p>
+        </div>
+      </div>
+
+      <div class="faq-item reveal">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          Is there any risk?
+          <div class="faq-icon">+</div>
+        </div>
+        <div class="faq-answer">
+          <p>None. If you don't get at least 3 actionable insights from the audit, we'll refund you—no questions asked.</p>
+        </div>
+      </div>
+
+      <div class="faq-item reveal">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          Why "crafted in Thailand"?
+          <div class="faq-icon">+</div>
+        </div>
+        <div class="faq-answer">
+          <p>Thailand is home to a deep pool of highly skilled creative talent trusted by global companies. We combine high-quality design, strong performance thinking, and efficient execution. You get world-class results without the overhead.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     FINAL CTA
+══════════════════════════════════════ -->
+<section class="final-cta">
+  <div class="container">
+    <div class="final-cta-inner">
+      <div class="tag gold reveal" style="margin:0 auto 24px;">Limited Spots Available</div>
+      <h2 class="reveal reveal-delay-1">Ready to Fix Your Funnel and Scale Faster?</h2>
+      <p class="sub reveal reveal-delay-2">No commitment. Actionable insights delivered in 48 hours.</p>
+      <div class="reveal reveal-delay-3">
+        <a href="#pricing" class="btn btn-primary btn-lg">👉 Get Your $49 Audit</a>
+        <p class="final-reassurance">✦ 3-insight guarantee or full refund ✦ No commitment required ✦</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════
+     FOOTER
+══════════════════════════════════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-logo">Productize<span>.</span></div>
+      <div class="footer-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Contact</a>
+      </div>
+      <p class="footer-note">© 2025 Productize Design. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+  /* ── Scroll reveal ── */
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  /* ── Nav scroll state ── */
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  /* ── FAQ accordion ── */
+  function toggleFaq(questionEl) {
+    const item = questionEl.parentElement;
+    const isOpen = item.classList.contains('open');
+    // close all
+    document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+    // open clicked if it wasn't open
+    if (!isOpen) item.classList.add('open');
+  }
+</script>
+</body>
+</html>
